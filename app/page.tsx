@@ -14,7 +14,7 @@ export default function HomePage() {
           </h1>
           <p className="hero__lead">
             WishMitra helps you make a beautiful digital card in minutes. Pick an occasion, add your details and share a
-            link. No app, no account.
+            link. Wedding invitations and ten greeting-card occasions, with Hindi and English. No app, no account.
           </p>
 
           <div className="wedding-banner">
@@ -86,8 +86,8 @@ export default function HomePage() {
           <span className="tag">Occasions</span>
           <h2 className="section__title">Pick an occasion</h2>
           <p className="section__lead">
-            Eleven occasions, {TOTAL_TEMPLATES} templates. Wedding invitations are live now. The greeting categories are
-            being prepared.
+            Eleven occasions, {TOTAL_TEMPLATES} templates. Wedding invitations and all ten greeting-card categories are
+            live now, in Hindi and English.
           </p>
 
           <div className="cat-grid">
@@ -102,7 +102,7 @@ export default function HomePage() {
                   <span className="cat__desc">{category.description}</span>
                   <span className="cat__foot">
                     <span>{category.templates} templates</span>
-                    <span>{category.href ? "Open →" : "Soon"}</span>
+                    <span>{category.featured ? "Open →" : "Create →"}</span>
                   </span>
                 </>
               );
@@ -126,6 +126,7 @@ export default function HomePage() {
           <span>WishMitra · Digital cards and wedding invitations</span>
           <span>
             <Link href="/wedding-invitations">Wedding invitations</Link> ·{" "}
+            <Link href="/cards">Greeting cards</Link> ·{" "}
             <Link href="/wedding-invitations/create">Create</Link>
           </span>
         </div>

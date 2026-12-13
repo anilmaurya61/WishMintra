@@ -1489,3 +1489,505 @@ a {
     z-index: 20;
   }
 }
+
+/* ---------- greeting cards ---------- */
+
+.gc {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(1.3rem, 4.5vw, 2.8rem) clamp(0.75rem, 3.2vw, 2rem);
+  border-radius: 26px;
+  color: var(--gc-ink);
+  font-family: var(--gc-font);
+  background:
+    radial-gradient(560px 300px at 50% -10%, var(--gc-glow), transparent 62%),
+    linear-gradient(165deg, var(--gc-bg), var(--gc-bg-2));
+  box-shadow: inset 0 0 0 1px var(--gc-rule);
+}
+
+.gc[data-variant="preview"] {
+  padding: clamp(0.9rem, 2.6vw, 1.3rem);
+  border-radius: 18px;
+}
+
+.gc[data-variant="card"] {
+  padding: 0.75rem;
+  border-radius: 16px;
+}
+
+.gc[data-variant="thumb"] {
+  padding: 0.55rem;
+  border-radius: 12px;
+}
+
+.gc-inner {
+  position: relative;
+  z-index: 3;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: clamp(1.3rem, 5vw, 2.6rem) clamp(0.9rem, 4vw, 2rem);
+  text-align: center;
+  border: 1px solid var(--gc-rule);
+  border-radius: var(--gc-radius);
+  background: color-mix(in oklab, var(--gc-surface) 82%, transparent);
+  backdrop-filter: blur(2px);
+}
+
+.gc[data-variant="preview"] .gc-inner {
+  padding: 1.2rem 0.9rem;
+}
+
+.gc[data-variant="card"] .gc-inner {
+  padding: 1.15rem 0.75rem;
+  border-radius: calc(var(--gc-radius) + 4px);
+}
+
+.gc[data-variant="thumb"] .gc-inner {
+  padding: 1rem 0.6rem;
+  min-height: 92px;
+  display: grid;
+  align-content: center;
+  gap: 0.35rem;
+}
+
+.gc-kicker {
+  margin: 0;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gc-muted);
+}
+
+.gc-heading {
+  margin: 0.45rem 0 0;
+  font-family: var(--gc-font);
+  font-weight: 500;
+  font-size: clamp(1.7rem, 7vw, 2.9rem);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.gc[data-variant="preview"] .gc-heading {
+  font-size: clamp(1.2rem, 4.4vw, 1.6rem);
+}
+
+.gc[data-variant="card"] .gc-heading {
+  font-size: clamp(1.05rem, 4vw, 1.35rem);
+}
+
+.gc[data-variant="thumb"] .gc-heading {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.15;
+}
+
+.gc-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 1rem auto;
+  color: var(--gc-accent);
+}
+
+.gc-rule::before,
+.gc-rule::after {
+  content: "";
+  width: min(30%, 90px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gc-accent));
+}
+
+.gc-rule::after {
+  background: linear-gradient(90deg, var(--gc-accent), transparent);
+}
+
+.gc-rule span {
+  display: block;
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  border: 1px solid var(--gc-accent);
+}
+
+.gc-to {
+  margin: 0 auto 0.4rem;
+  max-width: 26rem;
+  font-size: 0.9rem;
+  color: var(--gc-muted);
+}
+
+.gc-message {
+  margin: 0.55rem auto 0;
+  max-width: 26rem;
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: var(--gc-ink);
+  opacity: 0.88;
+}
+
+.gc[data-variant="preview"] .gc-message {
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+
+.gc[data-variant="card"] .gc-message,
+.gc[data-variant="card"] .gc-to,
+.gc[data-variant="card"] .gc-from {
+  display: none;
+}
+
+.gc-meta {
+  margin-top: 1.2rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.gc-meta__when {
+  margin: 0;
+  font-family: var(--gc-font);
+  font-size: 0.92rem;
+  letter-spacing: 0.03em;
+}
+
+.gc-meta__where {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--gc-muted);
+}
+
+.gc-from {
+  margin: 1.2rem 0 0;
+  font-size: 0.86rem;
+  letter-spacing: 0.05em;
+  color: var(--gc-accent);
+}
+
+.gc[data-variant="thumb"] .gc-to,
+.gc[data-variant="thumb"] .gc-message,
+.gc[data-variant="thumb"] .gc-meta,
+.gc[data-variant="thumb"] .gc-from,
+.gc[data-variant="thumb"] .gc-rule {
+  display: none;
+}
+
+/* decorations */
+
+.gc-decor {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.gc-confetti span {
+  position: absolute;
+  width: 6px;
+  height: 12px;
+  border-radius: 2px;
+  opacity: 0.7;
+}
+
+.gc-balloons span {
+  position: absolute;
+  width: 34px;
+  height: 44px;
+  border-radius: 50% 50% 46% 46%;
+  opacity: 0.5;
+}
+
+.gc-balloons span::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 1px;
+  height: 52px;
+  background: color-mix(in oklab, var(--gc-ink) 45%, transparent);
+}
+
+.gc-sun {
+  position: absolute;
+  top: -90px;
+  right: -70px;
+  width: 300px;
+  height: 300px;
+}
+
+.gc-sun span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--gc-accent), transparent 68%);
+  opacity: 0.42;
+}
+
+.gc-flower {
+  position: absolute;
+  width: clamp(54px, 15vw, 92px);
+  height: clamp(54px, 15vw, 92px);
+  color: var(--gc-accent);
+  opacity: 0.5;
+}
+
+.gc-flower.f1 {
+  top: 10px;
+  left: 8px;
+  transform: rotate(-12deg);
+}
+
+.gc-flower.f2 {
+  right: 8px;
+  bottom: 8px;
+  transform: rotate(168deg);
+}
+
+.gc-sparkles span {
+  position: absolute;
+  color: var(--gc-accent);
+  opacity: 0.8;
+  line-height: 1;
+}
+
+.gc-clouds span {
+  position: absolute;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.65);
+  filter: blur(2px);
+}
+
+.gc-leaves svg {
+  position: absolute;
+  width: clamp(110px, 26vw, 160px);
+  height: clamp(110px, 26vw, 160px);
+  color: var(--gc-accent);
+  opacity: 0.45;
+}
+
+.gc-leaves svg:first-child {
+  top: 0;
+  left: 0;
+}
+
+.gc-leaves svg:last-child {
+  right: 0;
+  bottom: 0;
+}
+
+.gc-diya {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  width: min(72%, 300px);
+  transform: translateX(-50%);
+  color: var(--gc-accent);
+  opacity: 0.85;
+}
+
+.gc-rangoli {
+  position: absolute;
+  right: -60px;
+  bottom: -60px;
+  width: 250px;
+  color: var(--gc-accent);
+  opacity: 0.4;
+}
+
+.gc-splash span {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.42;
+}
+
+.gc-laurel {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 200px;
+  transform: translateX(-50%);
+  color: var(--gc-accent);
+  opacity: 0.65;
+}
+
+.gc-burst {
+  position: absolute;
+  inset: -30% -20% auto;
+  height: 80%;
+  background: repeating-conic-gradient(from 0deg at 50% 0%, rgba(255, 255, 255, 0.3) 0deg 5deg, transparent 5deg 13deg);
+  opacity: 0.55;
+}
+
+.gc[data-variant="thumb"] .gc-flower,
+.gc[data-variant="thumb"] .gc-diya,
+.gc[data-variant="thumb"] .gc-rangoli,
+.gc[data-variant="thumb"] .gc-laurel,
+.gc[data-variant="thumb"] .gc-balloons span::after {
+  display: none;
+}
+
+/* ---------- greeting card pages ---------- */
+
+.occasion-grid {
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+}
+
+.occasion-pick {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+  padding: 0.75rem;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #fffdfa;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.occasion-pick:hover {
+  transform: translateY(-2px);
+}
+
+.occasion-pick[data-active="true"] {
+  border-color: var(--brand);
+  background: #fff7fa;
+  box-shadow: 0 0 0 2px rgba(122, 31, 61, 0.14);
+}
+
+.occasion-pick__icon {
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+
+.occasion-pick__name {
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.occasion-pick__hi {
+  font-family: var(--font-hindi), serif;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.occasion-pick__count {
+  margin-top: 0.2rem;
+  font-size: 0.68rem;
+  color: #9a90a3;
+}
+
+.card-occasion-grid {
+  display: grid;
+  gap: 1.1rem;
+  grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+  margin-top: 1.8rem;
+}
+
+.card-occasion {
+  display: flex;
+  flex-direction: column;
+  padding: 0.6rem;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.card-occasion__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 0.7rem 0.5rem 0.4rem;
+}
+
+.card-occasion__body h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.card-occasion__hi {
+  margin-left: auto;
+  font-family: var(--font-hindi), serif;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.card-occasion__body p {
+  margin: 0.35rem 0 0.8rem;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.card-occasion__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: auto;
+  font-size: 0.76rem;
+  color: #8a7f92;
+}
+
+.design-group-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0 0 0.8rem;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.design-group-title span {
+  font-family: var(--font-hindi), serif;
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.card-design-grid {
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+}
+
+.card-design {
+  padding: 0.5rem;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.card-design h4 {
+  margin: 0.55rem 0.15rem 0;
+  font-size: 0.82rem;
+}
+
+.card-design p {
+  margin: 0.15rem 0.15rem 0.2rem;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+@media (max-width: 520px) {
+  .card-occasion__hi {
+    margin-left: 0;
+  }
+}

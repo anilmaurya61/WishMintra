@@ -14,11 +14,11 @@ const hindi = Tiro_Devanagari_Hindi({
 
 export const metadata: Metadata = {
   title: {
-    default: "WishMitra — Digital Wedding Invitations",
+    default: "WishMitra — Digital Wedding Invitations and Greeting Cards",
     template: "%s · WishMitra",
   },
   description:
-    "Create personalised digital wedding invitations in Hindi or English and share them with family and friends.",
+    "Create personalised digital wedding invitations and greeting cards in Hindi or English, then share them with family and friends.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -33,9 +33,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </span>
               WishMitra
             </Link>
-            <nav style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
+            <nav style={{ display: "flex", gap: "0.5rem", alignItems: "center", flexWrap: "wrap", justifyContent: "flex-end" }}>
               <Link href="/wedding-invitations" className="btn btn--ghost btn--sm">
-                Wedding invitations
+                Weddings
+              </Link>
+              <Link href="/cards" className="btn btn--ghost btn--sm">
+                Cards
               </Link>
               <Link href="/wedding-invitations/create" className="btn btn--primary btn--sm">
                 Create free

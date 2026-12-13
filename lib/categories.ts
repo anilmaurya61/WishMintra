@@ -29,6 +29,7 @@ export const CATEGORIES: Category[] = [
     description: "Warm birthday cards for every age.",
     icon: "🎂",
     templates: 4,
+    href: "/cards/create?occasion=birthday",
   },
   {
     id: "anniversary",
@@ -37,6 +38,7 @@ export const CATEGORIES: Category[] = [
     description: "Celebrate years together.",
     icon: "💐",
     templates: 3,
+    href: "/cards/create?occasion=anniversary",
   },
   {
     id: "baby-shower",
@@ -45,6 +47,7 @@ export const CATEGORIES: Category[] = [
     description: "Soft cards for a new arrival.",
     icon: "🍼",
     templates: 2,
+    href: "/cards/create?occasion=baby-shower",
   },
   {
     id: "housewarming",
@@ -53,6 +56,7 @@ export const CATEGORIES: Category[] = [
     description: "Invite family to your new home.",
     icon: "🏠",
     templates: 3,
+    href: "/cards/create?occasion=housewarming",
   },
   {
     id: "diwali",
@@ -61,6 +65,7 @@ export const CATEGORIES: Category[] = [
     description: "Festival greetings full of light.",
     icon: "🪔",
     templates: 3,
+    href: "/cards/create?occasion=diwali",
   },
   {
     id: "holi",
@@ -69,6 +74,7 @@ export const CATEGORIES: Category[] = [
     description: "Bright cards full of colour.",
     icon: "🎨",
     templates: 2,
+    href: "/cards/create?occasion=holi",
   },
   {
     id: "graduation",
@@ -77,6 +83,7 @@ export const CATEGORIES: Category[] = [
     description: "Mark the big day in style.",
     icon: "🎓",
     templates: 2,
+    href: "/cards/create?occasion=graduation",
   },
   {
     id: "congratulations",
@@ -85,6 +92,7 @@ export const CATEGORIES: Category[] = [
     description: "Say well done with a card.",
     icon: "🎉",
     templates: 2,
+    href: "/cards/create?occasion=congratulations",
   },
   {
     id: "thank-you",
@@ -93,6 +101,7 @@ export const CATEGORIES: Category[] = [
     description: "A simple, sincere thank you.",
     icon: "🙏",
     templates: 2,
+    href: "/cards/create?occasion=thank-you",
   },
   {
     id: "retirement",
@@ -101,6 +110,7 @@ export const CATEGORIES: Category[] = [
     description: "Honour a long working life.",
     icon: "🌅",
     templates: 2,
+    href: "/cards/create?occasion=retirement",
   },
 ];
 
