@@ -24,6 +24,7 @@ export function emptyInvitation(): WeddingInvitation {
     familyMessage: "",
     language: "en",
     template: "royal-wedding",
+    format: "gate-fold",
   };
 }
 
@@ -42,6 +43,7 @@ export const HERO_SAMPLE: WeddingInvitation = {
   familyMessage: "",
   language: "en",
   template: "royal-wedding",
+  format: "gate-fold",
 };
 
 export const SAMPLE_INVITATION: WeddingInvitation = {
@@ -62,4 +64,5 @@ export const SAMPLE_INVITATION: WeddingInvitation = {
   familyMessage: "Your blessings mean more to us than any gift.",
   language: "en",
   template: "royal-wedding",
+  format: "gate-fold",
 };

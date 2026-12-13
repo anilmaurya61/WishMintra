@@ -1,9 +1,12 @@
 import {
+  DEFAULT_KEEPSAKE_FORMAT,
   EVENT_KINDS,
+  KEEPSAKE_FORMATS,
   SCHEMA_VERSION,
   TEMPLATE_IDS,
   type DecodeResult,
   type EventKind,
+  type KeepsakeFormat,
   type WeddingEvent,
   type WeddingInvitation,
 } from "./types";
@@ -72,7 +75,9 @@ function toPayload(invitation: WeddingInvitation): unknown[] {
   for (const event of invitation.events) {
     payload.push(EVENT_KINDS.indexOf(event.kind), event.date, event.time);
   }
-  while (payload.length > 14 && payload[payload.length - 1] === "") payload.pop();
+  // The keepsake format is always the last value. Old links have no such
+  // trailing number, which is exactly how the decoder tells them apart.
+  payload.push(Math.max(0, KEEPSAKE_FORMATS.indexOf(invitation.format ?? DEFAULT_KEEPSAKE_FORMAT)));
   return payload;
 }
 
@@ -99,6 +104,16 @@ export function deserialize(slug: string): DecodeResult {
 
   if (!Array.isArray(payload) || payload.length < 8) return { ok: false, reason: "corrupt" };
   if (payload[0] !== SCHEMA_VERSION) return { ok: false, reason: "corrupt" };
+
+  const rawLast = payload[payload.length - 1];
+  const hasFormat =
+    payload.length >= 16 &&
+    (payload.length - 16) % 3 === 0 &&
+    typeof rawLast === "number" &&
+    Number.isInteger(rawLast) &&
+    rawLast >= 0 &&
+    rawLast < KEEPSAKE_FORMATS.length;
+  const format: KeepsakeFormat = hasFormat ? KEEPSAKE_FORMATS[rawLast as number] : DEFAULT_KEEPSAKE_FORMAT;
 
   const events: WeddingEvent[] = [];
   for (let i = 15; i + 2 < payload.length; i += 3) {
@@ -129,6 +144,7 @@ export function deserialize(slug: string): DecodeResult {
     brideParents: text(payload[13], 80),
     groomParents: text(payload[14], 80),
     events,
+    format,
   });
 
   if (!result.ok) return { ok: false, reason: "corrupt" };

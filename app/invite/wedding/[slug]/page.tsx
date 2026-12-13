@@ -3,9 +3,8 @@ import Link from "next/link";
 import { loadInvitation } from "@/lib/wedding/serialize";
 import type { WeddingLanguage } from "@/lib/wedding/types";
 import { strings } from "@/lib/wedding/i18n";
-import { WeddingTemplateRenderer } from "@/components/wedding/WeddingTemplateRenderer";
+import { CardKeepsake } from "@/components/wedding/CardKeepsake";
 import { InviteActions } from "@/components/wedding/InviteActions";
-import { OpeningVeil } from "@/components/wedding/OpeningVeil";
 
 export const metadata: Metadata = {
   title: "Wedding Invitation",
@@ -56,13 +55,11 @@ export default async function InvitePage({
   const language: WeddingLanguage = query.lang === "hi" || query.lang === "en" ? query.lang : invitation.language;
   const shown = { ...invitation, language };
   const s = strings(language);
-  const monogram = `${invitation.bride.charAt(0)}${invitation.groom.charAt(0)}`.toUpperCase();
   const base = `/invite/wedding/${slug}`;
   const other: WeddingLanguage = language === "hi" ? "en" : "hi";
 
   return (
     <main className="invite-page">
-      <OpeningVeil monogram={monogram} />
       <div className="shell invite-wrap">
         <div className="invite-top">
           <Link href="/">✦ WishMitra</Link>
@@ -79,7 +76,7 @@ export default async function InvitePage({
           </div>
         </div>
 
-        <WeddingTemplateRenderer invitation={shown} />
+        <CardKeepsake invitation={shown} />
 
         <div className="invite-actions-bar">
           <InviteActions invitation={shown} url={base} />

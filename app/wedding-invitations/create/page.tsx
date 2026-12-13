@@ -3,7 +3,7 @@ import { WeddingInvitationForm } from "@/components/wedding/WeddingInvitationFor
 
 export const metadata: Metadata = {
   title: "Create a wedding invitation",
-  description: "Build your digital wedding invitation in six short steps.",
+  description: "Build your digital wedding invitation in seven short steps.",
   robots: { index: false, follow: true },
 };
 
@@ -18,7 +18,7 @@ export default function CreatePage() {
           Create your wedding invitation
         </h1>
         <p className="section__lead" style={{ marginTop: 0 }}>
-          Six short steps. Nothing is saved on a server; the invitation is built into the link you get at the end.
+          Seven short steps. Nothing is saved on a server; the invitation is built into the link you get at the end.
         </p>
       </div>
       <div className="shell">

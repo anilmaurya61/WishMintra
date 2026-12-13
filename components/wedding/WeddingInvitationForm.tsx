@@ -7,11 +7,12 @@ import { encodeInvitation, HARD_LIMIT, SOFT_LIMIT } from "@/lib/wedding/serializ
 import { emptyInvitation, defaultMessage } from "@/lib/wedding/defaults";
 import { WEDDING_TEMPLATES, getTemplate } from "@/lib/wedding/templates";
 import { EVENT_LABELS, formatDate, formatTime } from "@/lib/wedding/format";
-import { EVENT_KINDS, type EventKind, type WeddingEvent, type WeddingInvitation, type WeddingLanguage } from "@/lib/wedding/types";
+import { EVENT_KINDS, KEEPSAKE_FORMATS, type EventKind, type KeepsakeFormat, type WeddingEvent, type WeddingInvitation, type WeddingLanguage } from "@/lib/wedding/types";
 import { buildIcs, icsFilename } from "@/lib/wedding/ics";
 import { whatsappUrl } from "@/lib/wedding/share";
 import { mapsDirectionsUrl } from "@/lib/wedding/maps";
 import { WeddingInvitationPreview } from "./WeddingInvitationPreview";
+import { KEEPSAKE_INFO, KeepsakeThumb } from "./CardKeepsake";
 
 const STEP_TITLES = [
   "Couple information",
@@ -19,10 +20,11 @@ const STEP_TITLES = [
   "Venue",
   "Personalization",
   "Design selection",
+  "Card format",
   "Preview and generate",
 ];
 
-const STEP_SHORT = ["Couple", "Details", "Venue", "Message", "Design", "Preview"];
+const STEP_SHORT = ["Couple", "Details", "Venue", "Message", "Design", "Format", "Preview"];
 
 const STEP_SUBS = [
   "Names of the bride and groom. Parents are optional.",
@@ -30,6 +32,7 @@ const STEP_SUBS = [
   "Where the celebration happens.",
   "Your message, in Hindi or English.",
   "Choose one of six wedding designs.",
+  "How the printed card opens in your guest's hand.",
   "Check the invitation, then share the link.",
 ];
 
@@ -96,7 +99,7 @@ export function WeddingInvitationForm() {
       return;
     }
     setErrors({});
-    setStep((prev) => Math.min(6, prev + 1));
+    setStep((prev) => Math.min(7, prev + 1));
   }
 
   function back() {
@@ -436,6 +439,33 @@ export function WeddingInvitationForm() {
 
         {step === 6 ? (
           <div>
+            <div className="format-grid" role="radiogroup" aria-label="Card format">
+              {KEEPSAKE_FORMATS.map((format) => (
+                <button
+                  key={format}
+                  type="button"
+                  role="radio"
+                  className="format-pick"
+                  data-active={draft.format === format}
+                  aria-checked={draft.format === format}
+                  onClick={() => setDraft((prev) => ({ ...prev, format: format as KeepsakeFormat }))}
+                >
+                  <KeepsakeThumb format={format} />
+                  <span className="format-pick__name">{KEEPSAKE_INFO[format].name}</span>
+                  <span className="format-pick__hi">{KEEPSAKE_INFO[format].hi}</span>
+                  <span className="format-pick__blurb">{KEEPSAKE_INFO[format].blurb}</span>
+                </button>
+              ))}
+            </div>
+            <div className="format-note">
+              <strong>Nothing extra to do.</strong> The format is stored in the same invitation link. Old links open as a
+              gate-fold card.
+            </div>
+          </div>
+        ) : null}
+
+        {step === 7 ? (
+          <div>
             {!live.ok ? (
               <div className="notice notice--error" style={{ marginBottom: "0.9rem" }}>
                 Some details are still missing. Use the step buttons above to fix them.
@@ -504,7 +534,8 @@ export function WeddingInvitationForm() {
               only with your guests.
             </p>
             <p className="field__hint">
-              Chosen design: <strong>{getTemplate(draft.template).name}</strong> · Date:{" "}
+              Chosen design: <strong>{getTemplate(draft.template).name}</strong> · Card format:{" "}
+              <strong>{KEEPSAKE_INFO[draft.format ?? "gate-fold"].name}</strong> · Date:{" "}
               {draft.date ? `${formatDate(draft.date, draft.language)} at ${formatTime(draft.time, draft.language)}` : "not set"}
             </p>
           </div>
@@ -514,7 +545,7 @@ export function WeddingInvitationForm() {
           <button type="button" className="btn btn--ghost" onClick={back} disabled={step === 1}>
             Back
           </button>
-          {step < 6 ? (
+          {step < 7 ? (
             <button type="button" className="btn btn--primary" onClick={next}>
               Continue
             </button>

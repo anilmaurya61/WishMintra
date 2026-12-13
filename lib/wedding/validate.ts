@@ -1,8 +1,11 @@
 import {
+  DEFAULT_KEEPSAKE_FORMAT,
   EVENT_KINDS,
+  KEEPSAKE_FORMATS,
   SCHEMA_VERSION,
   TEMPLATE_IDS,
   type EventKind,
+  type KeepsakeFormat,
   type TemplateId,
   type ValidationErrors,
   type ValidationResult,
@@ -65,6 +68,10 @@ function asTemplate(value: unknown): TemplateId {
 
 function asLanguage(value: unknown): WeddingLanguage {
   return value === "hi" ? "hi" : "en";
+}
+
+export function asKeepsakeFormat(value: unknown): KeepsakeFormat {
+  return KEEPSAKE_FORMATS.includes(value as KeepsakeFormat) ? (value as KeepsakeFormat) : DEFAULT_KEEPSAKE_FORMAT;
 }
 
 function normalizeEvents(raw: unknown, weddingDate: string, errors: ValidationErrors): WeddingEvent[] {
@@ -142,6 +149,7 @@ export function validateInvitation(input: Partial<WeddingInvitation>, now: Date 
     familyMessage,
     language,
     template: asTemplate(input.template),
+    format: asKeepsakeFormat(input.format),
   };
 
   return { ok: Object.keys(errors).length === 0, errors, value };
@@ -154,6 +162,7 @@ const STEP_FIELDS: Record<number, string[]> = {
   4: ["message", "familyMessage"],
   5: [],
   6: [],
+  7: [],
 };
 
 export function validateStep(step: number, input: Partial<WeddingInvitation>): ValidationErrors {

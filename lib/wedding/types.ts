@@ -15,6 +15,12 @@ export const EVENT_KINDS = ["haldi", "mehendi", "sangeet", "reception"] as const
 
 export type EventKind = (typeof EVENT_KINDS)[number];
 
+export const KEEPSAKE_FORMATS = ["gate-fold", "scroll", "box", "envelope"] as const;
+
+export type KeepsakeFormat = (typeof KEEPSAKE_FORMATS)[number];
+
+export const DEFAULT_KEEPSAKE_FORMAT: KeepsakeFormat = "gate-fold";
+
 export type WeddingLanguage = "hi" | "en";
 
 export type WeddingEvent = {
@@ -44,6 +50,8 @@ export type WeddingInvitation = {
   familyMessage?: string;
   language: WeddingLanguage;
   template: TemplateId;
+  /** Optional so links made before keepsake formats still open (as a gate-fold). */
+  format?: KeepsakeFormat;
 };
 
 export type ValidationErrors = Record<string, string>;
